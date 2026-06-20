@@ -1,0 +1,150 @@
+export type Project = {
+  slug: string;
+  title: string;
+  tagline: string;
+  flagship?: boolean;
+  problem: string;
+  solution: string;
+  architecture: string;
+  stack: string[];
+  repo: string;
+  demo?: string;
+  /** TODO: set to false once the live demo link is real */
+  demoTodo?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "supply-chain",
+    title: "Real-Time Supply-Chain Data Platform",
+    tagline: "Event-driven open lakehouse for end-to-end supply-chain visibility.",
+    flagship: true,
+    problem:
+      "Enterprise supply chains stitch together ERPs, warehouses, and logistics systems whose state changes constantly. Batch ETL leaves operators looking at stale snapshots, so stockouts, late shipments, and demand swings are noticed hours after they happen.",
+    solution:
+      "An event-driven open lakehouse that captures changes at the source, streams them through real-time processing, and lands them in an open table format queryable by analysts and ML alike. Decisions are made on fresh data, with a RAG layer that lets users ask questions of the platform in natural language.",
+    architecture:
+      "Operational databases emit row-level changes via Debezium CDC into Kafka. Apache Flink performs streaming transforms and enrichment, writing to Apache Iceberg tables backed by MinIO object storage. Trino serves federated SQL, dbt models the analytics layer, and Dagster orchestrates pipelines and table maintenance. MLflow tracks models, and a FastAPI service exposes a RAG interface over the curated data.",
+    stack: [
+      "Kafka",
+      "Debezium CDC",
+      "Apache Flink",
+      "Apache Iceberg",
+      "MinIO",
+      "Trino",
+      "dbt",
+      "Dagster",
+      "MLflow",
+      "RAG",
+      "FastAPI",
+    ],
+    repo: "https://github.com/koutilyaY/Real-time-supply-chain-data-platform",
+  },
+  {
+    slug: "finsight-ai",
+    title: "FinSight AI",
+    tagline: "Multi-agent financial-intelligence platform built on a streaming medallion lakehouse.",
+    problem:
+      "Financial analysis spans market data, filings, news, and risk signals that arrive continuously and in different shapes. A single model cannot reason across all of them reliably, and analysts need both fresh features and explainable, tool-using reasoning.",
+    solution:
+      "Six specialized ReAct agents coordinated with LangGraph reason over a streaming lakehouse. Raw events are refined through a medallion architecture into a feature store, then served through an API and an interactive dashboard for analysts.",
+    architecture:
+      "Kafka ingests events serialized with Avro. Spark processes them through bronze, silver, and gold medallion layers into Delta Lake. Feast materializes features into Redis for low-latency online serving. Six ReAct agents orchestrated by LangGraph perform retrieval and tool use, exposed through FastAPI with a Streamlit front end.",
+    stack: [
+      "LangGraph",
+      "ReAct Agents",
+      "Kafka",
+      "Avro",
+      "Apache Spark",
+      "Delta Lake",
+      "Feast",
+      "Redis",
+      "FastAPI",
+      "Streamlit",
+    ],
+    repo: "https://github.com/koutilyaY/finsight-ai",
+  },
+  {
+    slug: "payguard",
+    title: "PayGuard",
+    tagline: "Real-time payment-fraud detection on a streaming medallion pipeline.",
+    problem:
+      "Payment fraud must be caught in the moment a transaction clears, not in a nightly batch. Latency directly translates to loss, and models must score a continuous stream without falling behind.",
+    solution:
+      "A streaming pipeline scores transactions as they arrive, refining raw events through a medallion architecture and serving a gradient-boosted model behind a low-latency API with an interactive demo.",
+    architecture:
+      "Kafka streams transactions into Spark Structured Streaming, which writes bronze, silver, and gold layers to Delta Lake. A LightGBM model is trained on the curated features and served through FastAPI, with a Streamlit app for live scoring and exploration.",
+    stack: [
+      "Kafka",
+      "Spark Structured Streaming",
+      "Delta Lake",
+      "LightGBM",
+      "FastAPI",
+      "Streamlit",
+    ],
+    repo: "https://github.com/koutilyaY/payguard-realtime-fraud",
+    demo: "https://payguard-realtime-fraud-mmj5yjucgd9ekrl7dkfmoi.streamlit.app",
+  },
+  {
+    slug: "docusense",
+    title: "DocuSense",
+    tagline: "Local-first, privacy-preserving contract intelligence.",
+    problem:
+      "Legal and contract review involves sensitive documents that often cannot leave an organization's boundary. Cloud LLM services are a non-starter for many teams, yet manual review is slow and inconsistent.",
+    solution:
+      "A fully local RAG system answers questions over contracts and flags risk without sending data to third parties. Everything runs on-prem or on a laptop, keeping documents private.",
+    architecture:
+      "Documents are embedded and indexed in FAISS, with answers generated by a locally hosted model via Ollama. A risk-classification agent reviews clauses and surfaces concerns, all exposed through FastAPI with a Streamlit interface.",
+    stack: ["RAG", "FAISS", "Ollama", "Risk Classification", "FastAPI", "Streamlit"],
+    repo: "https://github.com/koutilyaY/docusense",
+  },
+  {
+    slug: "datashield",
+    title: "DataShield",
+    tagline: "Real-time data observability: quality, lineage, and anomaly detection.",
+    problem:
+      "Data platforms fail silently. A broken upstream job or a schema drift can corrupt dozens of downstream tables before anyone notices, and engineers lack a clear view of blast radius.",
+    solution:
+      "An observability layer continuously checks data quality, maps lineage to compute blast radius, and uses ML to detect anomalies before they propagate, all surfaced through an interactive demo.",
+    architecture:
+      "A data-quality engine evaluates rules and statistics over datasets, a lineage graph traces dependencies to compute blast radius, and an ML anomaly detector flags unusual patterns. Everything is exposed through FastAPI with an interactive Streamlit demo.",
+    stack: [
+      "Data Quality",
+      "Lineage",
+      "Blast Radius",
+      "ML Anomaly Detection",
+      "FastAPI",
+      "Streamlit",
+    ],
+    repo: "https://github.com/koutilyaY/DataShield",
+    // TODO: replace placeholder with the real DataShield Streamlit URL
+    demo: "https://YOUR-DATASHIELD.streamlit.app",
+    demoTodo: true,
+  },
+  {
+    slug: "creatorpulse",
+    title: "CreatorPulse",
+    tagline: "Creator-economy burnout prediction with causal and survival analysis.",
+    problem:
+      "Platforms want to retain creators, but churn and burnout are driven by causal factors that simple correlation models miss. Understanding what actually moves the needle requires rigorous statistical method, not just prediction.",
+    solution:
+      "On synthetic creator data, a predictive model is paired with causal inference and survival analysis to estimate not just who will burn out, but why and when, validated with A/B testing methodology.",
+    architecture:
+      "An XGBoost model predicts burnout risk, difference-in-differences causal inference estimates treatment effects, survival analysis models time-to-burnout, and A/B testing frames the experimental design, all on synthetic data.",
+    stack: [
+      "XGBoost",
+      "Causal Inference (DiD)",
+      "Survival Analysis",
+      "A/B Testing",
+      "Python",
+    ],
+    repo: "https://github.com/koutilyaY/creatorpulse",
+    // TODO: replace placeholder with the real CreatorPulse Streamlit URL
+    demo: "https://YOUR-CREATORPULSE.streamlit.app",
+    demoTodo: true,
+  },
+];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
