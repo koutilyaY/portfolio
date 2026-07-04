@@ -11,7 +11,7 @@ export const site = {
   education: {
     degree: "M.S. Computer Science",
     school: "University of South Florida",
-    when: "Expected May 2026",
+    when: "May 2026",
   },
   experience: {
     years: "3 years",

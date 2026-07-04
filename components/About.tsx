@@ -22,9 +22,8 @@ export function About() {
             </p>
             <p>
               Over {site.experience.years} in enterprise data engineering at {site.experience.company}, I&apos;ve
-              built and operated production data platforms. I&apos;m now finishing an {site.education.degree} at the
-              {" "}{site.education.school}, deepening the systems and ML foundations behind the
-              architectures I ship.
+              built and operated production data platforms, and I hold an {site.education.degree} from
+              {" "}{site.education.school} — the systems and ML foundations behind the architectures I ship.
             </p>
             <p>
               The work below is hands-on: event-driven lakehouses, multi-agent intelligence

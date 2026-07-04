@@ -41,6 +41,31 @@ export const projects: Project[] = [
     repo: "https://github.com/koutilyaY/Real-time-supply-chain-data-platform",
   },
   {
+    slug: "readmitguard",
+    title: "ReadmitGuard",
+    tagline: "Real-time 30-day hospital readmission prevention on FHIR/HL7 clinical data.",
+    flagship: true,
+    problem:
+      "Medicare penalizes hospitals up to 3% of reimbursement for excess 30-day readmissions (the HRRP program), but the signal is buried in siloed, standards-heavy clinical systems and boxed in by strict patient-privacy rules. Most analytics never touch real hospital data formats.",
+    solution:
+      "A real-time clinical platform that ingests hospital data in its native interoperability standards, strips protected health information, and scores each patient's readmission risk at discharge — returning the result as a standard FHIR resource that a clinician's system can consume directly.",
+    architecture:
+      "HL7 v2 ADT messages and FHIR R4 resources stream through Kafka into a Spark-processed medallion lakehouse on Apache Iceberg. PHI is removed at the silver boundary via HIPAA Safe Harbor de-identification — MRN tokenization, date shifting, ZIP truncation. dbt builds the gold feature mart using real clinical instruments (LACE index, Charlson comorbidity, CMS-HRRP cohorts), and an XGBoost model is served through FastAPI as a FHIR RiskAssessment. Dagster orchestrates. All data is synthetic, Synthea-style — no real PHI.",
+    stack: [
+      "FHIR R4",
+      "HL7 v2",
+      "Kafka",
+      "Apache Spark",
+      "Apache Iceberg",
+      "dbt",
+      "Dagster",
+      "XGBoost",
+      "FastAPI",
+      "HIPAA De-identification",
+    ],
+    repo: "https://github.com/koutilyaY/readmitguard",
+  },
+  {
     slug: "finsight-ai",
     title: "FinSight AI",
     tagline: "Multi-agent financial-intelligence platform built on a streaming medallion lakehouse.",
@@ -142,6 +167,48 @@ export const projects: Project[] = [
     // TODO: replace placeholder with the real CreatorPulse Streamlit URL
     demo: "https://YOUR-CREATORPULSE.streamlit.app",
     demoTodo: true,
+  },
+  {
+    slug: "nyc-311-analysis",
+    title: "NYC 311 Response-Time Analysis",
+    tagline: "How fast New York actually responds — measured across 3.46M real service requests.",
+    problem:
+      "Cities report a single citywide 311 'response time' that averages away the truth: one high-volume agency that closes requests in minutes can make a system with multi-week backlogs look fast, and nobody sees where the delays actually live.",
+    solution:
+      "An analysis of every 311 request filed in 2024 — 3.46M rows of live NYC Open Data — that splits response time by agency, normalizes complaint volume per resident, and measures rather than assumes the effect of weather on demand. Built as a governed, tested pipeline, not a throwaway notebook.",
+    architecture:
+      "The NYC Open Data API pull lands in DuckDB and is transformed through a dbt medallion project (staging → intermediate → marts) with data contracts, tests, source freshness, and a right-censoring rule so recent still-open requests don't bias close-time medians. Two more sources — Census borough population and daily weather — are reconciled in, with the join pain documented honestly. Dagster orchestrates; a Streamlit dashboard and a written insights memo carry the findings.",
+    stack: [
+      "DuckDB",
+      "dbt",
+      "SQL",
+      "Dagster",
+      "Streamlit",
+      "Docker",
+      "Multi-source Reconciliation",
+    ],
+    repo: "https://github.com/koutilyaY/nyc-311-analysis",
+  },
+  {
+    slug: "online-shopper-conversion",
+    title: "E-Commerce Conversion — Worth Shipping?",
+    tagline: "A purchase-intent model validated forward in time, then benchmarked against a one-line rule.",
+    problem:
+      "It's easy to report a great-looking conversion-prediction score and much harder to know whether the model is worth deploying. Random train/test splits and near-leakage features flatter models that then fall apart in production.",
+    solution:
+      "On real e-commerce session data, this project catches a near-leakage feature, re-validates the model forward in time (train on past months, test on unseen future months), and benchmarks it against a trivial business rule — then honestly recommends against shipping the model when the rule wins. The rigor is the deliverable, not the score.",
+    architecture:
+      "UCI Online Shoppers data flows through a preprocessing pipeline with a pandera data contract enforced before every prediction. Logistic-regression and XGBoost models are compared with and without the leaky feature, under both random and temporal splits, with feature-drift checks (PSI/KS) and isotonic calibration. MLflow tracks experiments and registers the model; a FastAPI service serves calibrated predictions. SHAP explanations, a model card, and a challenges log document the reasoning.",
+    stack: [
+      "XGBoost",
+      "SHAP",
+      "MLflow",
+      "pandera",
+      "FastAPI",
+      "Temporal Validation",
+      "Python",
+    ],
+    repo: "https://github.com/koutilyaY/online-shopper-conversion",
   },
 ];
 
