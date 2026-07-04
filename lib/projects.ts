@@ -142,9 +142,7 @@ export const projects: Project[] = [
       "Streamlit",
     ],
     repo: "https://github.com/koutilyaY/DataShield",
-    // TODO: replace placeholder with the real DataShield Streamlit URL
-    demo: "https://YOUR-DATASHIELD.streamlit.app",
-    demoTodo: true,
+    demo: "https://datashield-xeiupuy5uscnm66xmjqyfr.streamlit.app/",
   },
   {
     slug: "creatorpulse",
@@ -164,9 +162,7 @@ export const projects: Project[] = [
       "Python",
     ],
     repo: "https://github.com/koutilyaY/creatorpulse",
-    // TODO: replace placeholder with the real CreatorPulse Streamlit URL
-    demo: "https://YOUR-CREATORPULSE.streamlit.app",
-    demoTodo: true,
+    demo: "https://creatorpulse-irac22tevuugcxg8kbqojp.streamlit.app/",
   },
   {
     slug: "nyc-311-analysis",
